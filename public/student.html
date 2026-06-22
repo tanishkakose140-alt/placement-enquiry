@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | Placify</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-primary">
+
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar Navigation -->
+      <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse" id="sidebarMenu">
+        <div class="position-sticky pt-3">
+          <div class="sidebar-logo">
+            <i class="bi bi-briefcase-fill text-primary"></i>
+            <span>PLACIFY</span>
+          </div>
+          
+          <ul class="sidebar-menu nav flex-column nav-pills" role="tablist">
+            <li class="sidebar-item">
+              <a class="sidebar-link active" data-bs-toggle="tab" href="#overview" role="tab">
+                <i class="bi bi-grid-1x2-fill"></i> Dashboard
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" data-bs-toggle="tab" href="#drives" role="tab">
+                <i class="bi bi-building"></i> Placement Drives
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" data-bs-toggle="tab" href="#applications" role="tab">
+                <i class="bi bi-check2-square"></i> My Applications
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" data-bs-toggle="tab" href="#enquiries" role="tab">
+                <i class="bi bi-question-circle"></i> Enquiries / Queries
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" data-bs-toggle="tab" href="#profile" role="tab">
+                <i class="bi bi-person-fill"></i> My Profile
+              </a>
+            </li>
+            <li class="sidebar-item mt-5">
+              <a class="sidebar-link text-danger" href="#" onclick="logout(); return false;">
+                <i class="bi bi-box-arrow-right"></i> Sign Out
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Main Dashboard Panel -->
+      <main class="col-md-9 ms-sm-auto col-lg-10 main-content">
+        <!-- Top bar with user profile -->
+        <header class="d-flex justify-content-between align-items-center mb-5 pb-3 border-bottom border-light border-opacity-10">
+          <div>
+            <h2 class="text-white fw-bold mb-0">Student Portal</h2>
+            <span class="text-muted" id="student-email">Loading...</span>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <!-- Notification Bell -->
+            <div class="dropdown">
+              <button class="btn btn-premium-outline rounded-circle p-2 position-relative" type="button" data-bs-toggle="dropdown">
+                <i class="bi bi-bell-fill"></i>
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notification-badge" style="display: none;">0</span>
+              </button>
+              <div class="dropdown-menu dropdown-menu-end glass-panel p-0 mt-2" style="width: 320px; border: 1px solid var(--border-color); background-color: var(--bg-secondary) !important;">
+                <div class="p-3 border-bottom border-light border-opacity-10 text-white font-weight-bold d-flex justify-content-between align-items-center">
+                  <span>Notifications</span>
+                  <i class="bi bi-bell text-primary"></i>
+                </div>
+                <div id="notifications-list" style="max-height: 250px; overflow-y: auto;">
+                  <span class="text-muted fs-7 p-3 d-block text-center">No notifications yet.</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; font-weight: bold;" id="profile-avatar">S</div>
+              <span class="text-white d-none d-sm-inline" id="student-name">Student</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Tab contents -->
+        <div class="tab-content">
+          <!-- Overview Tab -->
+          <div class="tab-pane fade show active" id="overview" role="tabpanel">
+            <div class="row g-4">
+              <!-- Left column: Welcome card & Profile snapshot -->
+              <div class="col-lg-7">
+                <div class="glass-panel p-4 mb-4">
+                  <h3 class="text-white mb-2">Welcome Back!</h3>
+                  <p class="text-muted mb-0">Check the drives tab to see company listings you qualify for, submit queries to placement directors, or view the selection status of your drive applications.</p>
+                </div>
+                <div class="glass-panel p-4" id="dashboard-profile-widget">
+                  <h5 class="text-white mb-3">Profile Info</h5>
+                  <div class="text-center text-muted p-3">Loading profile data...</div>
+                </div>
+              </div>
+              
+              <!-- Right column: Application activity log -->
+              <div class="col-lg-5">
+                <div class="glass-panel p-4 h-100">
+                  <h5 class="text-white mb-4"><i class="bi bi-activity text-primary"></i> Instructions / Tips</h5>
+                  <ul class="text-white-50 fs-6 list-unstyled">
+                    <li class="mb-3 d-flex gap-2"><i class="bi bi-check-circle-fill text-success"></i> <span>Keep your CGPA updated in your profile to ensure eligibility check works properly.</span></li>
+                    <li class="mb-3 d-flex gap-2"><i class="bi bi-check-circle-fill text-success"></i> <span>Double-check job roles and package details before applying.</span></li>
+                    <li class="mb-3 d-flex gap-2"><i class="bi bi-check-circle-fill text-success"></i> <span>Make sure your Resume Drive Link is readable and public for recruiters to access.</span></li>
+                    <li class="mb-3 d-flex gap-2"><i class="bi bi-check-circle-fill text-success"></i> <span>If you have any placement queries, post them directly under the Enquiries tab.</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Placement Drives Tab -->
+          <div class="tab-pane fade" id="drives" role="tabpanel">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h3 class="text-white fw-bold mb-0">Placement Drives</h3>
+            </div>
+            
+            <div class="row g-4" id="drives-list">
+              <div class="text-center text-muted p-5 w-100">
+                <div class="spinner-border text-primary" role="status"></div>
+                <span class="d-block mt-2">Loading placement drives...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- My Applications Tab -->
+          <div class="tab-pane fade" id="applications" role="tabpanel">
+            <h3 class="text-white fw-bold mb-4">My Applications</h3>
+            <div class="table-responsive">
+              <table class="table table-custom">
+                <thead>
+                  <tr>
+                    <th>Company Name</th>
+                    <th>Job Role</th>
+                    <th>Package (CTC)</th>
+                    <th>Drive Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="applications-table-body">
+                  <tr>
+                    <td colspan="5" class="text-center text-muted p-4">Loading your applications...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Placement Enquiries Tab -->
+          <div class="tab-pane fade" id="enquiries" role="tabpanel">
+            <div class="row g-4">
+              <!-- Enquiry Submission -->
+              <div class="col-md-5">
+                <div class="glass-panel p-4">
+                  <h4 class="text-white mb-4">Submit Query</h4>
+                  <form id="enquiry-form">
+                    <div class="mb-3">
+                      <label for="enquiry-subject" class="form-label">Subject</label>
+                      <input type="text" class="form-control" id="enquiry-subject" placeholder="e.g. CGPA Eligibility for Google drive" required>
+                    </div>
+                    <div class="mb-4">
+                      <label for="enquiry-message" class="form-label">Query / Message</label>
+                      <textarea class="form-control" id="enquiry-message" rows="5" placeholder="State your question details clearly..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-premium w-100 py-3">Submit Query</button>
+                  </form>
+                </div>
+              </div>
+              
+              <!-- Submitted Enquiries list -->
+              <div class="col-md-7">
+                <h4 class="text-white mb-4">My Previous Queries</h4>
+                <div id="enquiries-list">
+                  <div class="text-center text-muted p-5">
+                    <div class="spinner-border text-primary" role="status"></div>
+                    <span class="d-block mt-2">Loading queries...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Tab -->
+          <div class="tab-pane fade" id="profile" role="tabpanel">
+            <h3 class="text-white fw-bold mb-4">Edit Profile</h3>
+            <div class="glass-panel p-4" style="max-width: 600px;">
+              <form id="profile-form">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="profile-phone" class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" id="profile-phone" placeholder="+91 9876543210">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="profile-dept" class="form-label">Department</label>
+                    <select class="form-select" id="profile-dept" required>
+                      <option value="" disabled selected>-- Select Department --</option>
+                      <option value="Computer Science Engineering">Computer Science Engineering</option>
+                      <option value="Information Technology">Information Technology</option>
+                      <option value="Electronics & Communication">Electronics & Communication</option>
+                      <option value="Electrical Engineering">Electrical Engineering</option>
+                      <option value="Mechanical Engineering">Mechanical Engineering</option>
+                      <option value="Civil Engineering">Civil Engineering</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="profile-cgpa" class="form-label">Cumulative CGPA</label>
+                    <input type="number" step="0.01" min="0" max="10" class="form-control" id="profile-cgpa" placeholder="e.g. 8.50" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="profile-resume" class="form-label">Resume Drive URL (PDF Link)</label>
+                    <input type="url" class="form-control" id="profile-resume" placeholder="https://drive.google.com/...">
+                  </div>
+                  <div class="col-12 mt-3">
+                    <div class="p-3 rounded" style="background: rgba(255,255,255,0.02); border: 1px dashed var(--border-color);">
+                      <label class="form-label d-block text-white">OR: Upload PDF Resume File directly</label>
+                      <div class="input-group">
+                        <input type="file" class="form-control" id="profile-resume-file" accept="application/pdf">
+                        <button class="btn btn-premium" type="button" id="btn-upload-resume-file">Upload PDF</button>
+                      </div>
+                      <small class="text-muted mt-2 d-block">Only PDF files under 5MB are allowed.</small>
+                    </div>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-premium px-5 py-3 mt-4">Save Profile</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <!-- JS Scripts -->
+  <script src="/js/common.js"></script>
+  <script src="/js/student.js"></script>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Placement Enquiry System</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="bg-primary">
+
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar Navigation -->
+      <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse" id="sidebarMenu">
+        <div class="position-sticky pt-3">
+          <div class="sidebar-logo">
+            <i class="bi bi-briefcase-fill text-primary"></i>
+            <span>PLACIFY</span>
+          </div>
+          
+          <ul class="sidebar-menu nav flex-column nav-pills" role="tablist">
+            <li class="sidebar-item">
+              <a class="sidebar-link active" data-bs-toggle="tab" href="#overview" role="tab">
+                <i class="bi bi-grid-1x2-fill"></i> Overview
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" data-bs-toggle="tab" href="#companies" role="tab">
+                <i class="bi bi-buildings"></i> Companies
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" data-bs-toggle="tab" href="#drives" role="tab">
+                <i class="bi bi-calendar-event"></i> Placement Drives
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" data-bs-toggle="tab" href="#applications" role="tab">
+                <i class="bi bi-check2-square"></i> Student Applications
+              </a>
+            </li>
+            <li class="sidebar-item">
+              <a class="sidebar-link" data-bs-toggle="tab" href="#enquiries" role="tab">
+                <i class="bi bi-chat-left-dots"></i> Student Enquiries
+              </a>
+            </li>
+            <li class="sidebar-item mt-5">
+              <a class="sidebar-link text-danger" href="#" onclick="logout(); return false;">
+                <i class="bi bi-box-arrow-right"></i> Sign Out
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Main Dashboard Panel -->
+      <main class="col-md-9 ms-sm-auto col-lg-10 main-content">
+        <!-- Top bar with admin profile -->
+        <header class="d-flex justify-content-between align-items-center mb-5 pb-3 border-bottom border-light border-opacity-10">
+          <div>
+            <h2 class="text-white fw-bold mb-0">Placement Cell Administrator</h2>
+            <span class="text-muted">Placement Enquiry Board</span>
+          </div>
+          
+          <div class="d-flex align-items-center gap-2">
+            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; font-weight: bold;">A</div>
+            <span class="text-white d-none d-sm-inline" id="admin-name">Administrator</span>
+          </div>
+        </header>
+
+        <!-- Tab contents -->
+        <div class="tab-content">
+          <!-- Overview Tab -->
+          <div class="tab-pane fade show active" id="overview" role="tabpanel">
+            <!-- Stats row -->
+            <div class="row g-4 mb-5">
+              <div class="col-6 col-lg-4 col-xl-2">
+                <div class="glass-panel stat-card text-start">
+                  <span class="text-muted fs-7 d-block mb-1">Total Students</span>
+                  <h3 class="text-white fw-bold mb-0" id="stat-students">-</h3>
+                  <i class="bi bi-people-fill stat-icon"></i>
+                </div>
+              </div>
+              <div class="col-6 col-lg-4 col-xl-2">
+                <div class="glass-panel stat-card text-start">
+                  <span class="text-muted fs-7 d-block mb-1">Companies</span>
+                  <h3 class="text-white fw-bold mb-0" id="stat-companies">-</h3>
+                  <i class="bi bi-buildings stat-icon"></i>
+                </div>
+              </div>
+              <div class="col-6 col-lg-4 col-xl-2">
+                <div class="glass-panel stat-card text-start">
+                  <span class="text-muted fs-7 d-block mb-1">Total Drives</span>
+                  <h3 class="text-white fw-bold mb-0" id="stat-drives">-</h3>
+                  <i class="bi bi-calendar2-check-fill stat-icon"></i>
+                </div>
+              </div>
+              <div class="col-6 col-lg-4 col-xl-2">
+                <div class="glass-panel stat-card text-start">
+                  <span class="text-muted fs-7 d-block mb-1">Active Drives</span>
+                  <h3 class="text-success fw-bold mb-0" id="stat-active-drives">-</h3>
+                  <i class="bi bi-play-circle-fill stat-icon"></i>
+                </div>
+              </div>
+              <div class="col-6 col-lg-4 col-xl-2">
+                <div class="glass-panel stat-card text-start">
+                  <span class="text-muted fs-7 d-block mb-1">Applications</span>
+                  <h3 class="text-white fw-bold mb-0" id="stat-applications">-</h3>
+                  <i class="bi bi-file-earmark-spreadsheet stat-icon"></i>
+                </div>
+              </div>
+              <div class="col-6 col-lg-4 col-xl-2">
+                <div class="glass-panel stat-card text-start">
+                  <span class="text-muted fs-7 d-block mb-1">Pending Queries</span>
+                  <h3 class="text-warning fw-bold mb-0" id="stat-enquiries">-</h3>
+                  <i class="bi bi-exclamation-triangle-fill stat-icon text-warning"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action / Alert Log Box (Notification System) -->
+            <div class="glass-panel p-4 mb-4">
+              <h5 class="text-white mb-3"><i class="bi bi-bell-fill text-primary"></i> Administrative Notification Box</h5>
+              <div id="admin-notifications">
+                <div class="text-muted p-2">Checking alerts...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Companies Tab -->
+          <div class="tab-pane fade" id="companies" role="tabpanel">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h3 class="text-white fw-bold mb-0">Company Directory</h3>
+              <button class="btn btn-premium" id="btn-add-company" data-bs-toggle="modal" data-bs-target="#companyModal">
+                <i class="bi bi-plus-lg"></i> Add Company
+              </button>
+            </div>
+            
+            <div class="table-responsive">
+              <table class="table table-custom">
+                <thead>
+                  <tr>
+                    <th>Company Name</th>
+                    <th>Industry</th>
+                    <th>Website</th>
+                    <th>Contact Email</th>
+                    <th>Contact Phone</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="companies-table-body">
+                  <tr>
+                    <td colspan="6" class="text-center text-muted p-4">Loading companies...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Placement Drives Tab -->
+          <div class="tab-pane fade" id="drives" role="tabpanel">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h3 class="text-white fw-bold mb-0">Placement Drive Pipeline</h3>
+              <button class="btn btn-premium" id="btn-add-drive" data-bs-toggle="modal" data-bs-target="#driveModal">
+                <i class="bi bi-plus-lg"></i> Create Placement Drive
+              </button>
+            </div>
+            
+            <div class="table-responsive">
+              <table class="table table-custom">
+                <thead>
+                  <tr>
+                    <th>Company</th>
+                    <th>Job Role</th>
+                    <th>Package Details</th>
+                    <th>Eligibility Criteria</th>
+                    <th>Drive Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="drives-table-body">
+                  <tr>
+                    <td colspan="7" class="text-center text-muted p-4">Loading placement drives...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Student Applications Tab -->
+          <div class="tab-pane fade" id="applications" role="tabpanel">
+            <h3 class="text-white fw-bold mb-4">Drive Selection Tracker</h3>
+            
+            <div class="table-responsive">
+              <table class="table table-custom">
+                <thead>
+                  <tr>
+                    <th>Student Details</th>
+                    <th>CGPA & Resume</th>
+                    <th>Company</th>
+                    <th>Job Role</th>
+                    <th>Applied Date</th>
+                    <th>Selection Status</th>
+                  </tr>
+                </thead>
+                <tbody id="applications-table-body">
+                  <tr>
+                    <td colspan="6" class="text-center text-muted p-4">Loading student applications...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Student Enquiries Tab (Query System) -->
+          <div class="tab-pane fade" id="enquiries" role="tabpanel">
+            <h3 class="text-white fw-bold mb-4">Student Placement Enquiries</h3>
+            
+            <div class="table-responsive">
+              <table class="table table-custom">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Subject</th>
+                    <th>Message Details</th>
+                    <th>Admin Response</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="enquiries-table-body">
+                  <tr>
+                    <td colspan="6" class="text-center text-muted p-4">Loading enquiries...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- COMPANY MODAL (ADD / EDIT) -->
+  <div class="modal fade" id="companyModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title text-white" id="company-modal-title">Add New Company</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="company-form">
+          <div class="modal-body">
+            <input type="hidden" id="company-id">
+            <div class="mb-3">
+              <label for="company-name" class="form-label">Company Name *</label>
+              <input type="text" class="form-control" id="company-name" placeholder="e.g. Google" required>
+            </div>
+            <div class="mb-3">
+              <label for="company-industry" class="form-label">Industry Sector</label>
+              <input type="text" class="form-control" id="company-industry" placeholder="e.g. Technology / Software">
+            </div>
+            <div class="mb-3">
+              <label for="company-website" class="form-label">Website URL</label>
+              <input type="url" class="form-control" id="company-website" placeholder="https://google.com">
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="company-email" class="form-label">Contact Email</label>
+                <input type="email" class="form-control" id="company-email" placeholder="hr@company.com">
+              </div>
+              <div class="col-md-6">
+                <label for="company-phone" class="form-label">Contact Phone</label>
+                <input type="tel" class="form-control" id="company-phone" placeholder="+1 123456789">
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="company-address" class="form-label">Address</label>
+              <textarea class="form-control" id="company-address" rows="2" placeholder="Corporate office address..."></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-premium-outline py-2 px-4" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-premium py-2 px-4">Save Company</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRIVE MODAL (ADD / EDIT) -->
+  <div class="modal fade" id="driveModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title text-white" id="drive-modal-title">Create Placement Drive</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="drive-form">
+          <div class="modal-body">
+            <input type="hidden" id="drive-id">
+            <div class="mb-3">
+              <label for="drive-company" class="form-label">Recruiting Company *</label>
+              <select class="form-select" id="drive-company" required>
+                <option value="">-- Load Companies --</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="drive-role" class="form-label">Job Role *</label>
+              <input type="text" class="form-control" id="drive-role" placeholder="e.g. Associate Software Engineer" required>
+            </div>
+            <div class="mb-3">
+              <label for="drive-desc" class="form-label">Job Description</label>
+              <textarea class="form-control" id="drive-desc" rows="3" placeholder="Job duties, tech stack..."></textarea>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="drive-package" class="form-label">Package (CTC)</label>
+                <input type="text" class="form-control" id="drive-package" placeholder="e.g. 12 LPA">
+              </div>
+              <div class="col-md-6">
+                <label for="drive-eligibility" class="form-label">Eligibility CGPA Cutoff</label>
+                <input type="text" class="form-control" id="drive-eligibility" placeholder="e.g. CGPA > 7.50">
+              </div>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="drive-date-input" class="form-label">Drive Date *</label>
+                <input type="date" class="form-control" id="drive-date-input" required>
+              </div>
+              <div class="col-md-6">
+                <label for="drive-status" class="form-label">Drive Status</label>
+                <select class="form-select" id="drive-status" required>
+                  <option value="upcoming">Upcoming</option>
+                  <option value="active">Active (Applications open)</option>
+                  <option value="completed">Completed (Closed)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-premium-outline py-2 px-4" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-premium py-2 px-4">Save Drive</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENQUIRY REPLY MODAL -->
+  <div class="modal fade" id="enquiryReplyModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title text-white">Respond to Student Query</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="enquiry-reply-form">
+          <div class="modal-body">
+            <input type="hidden" id="reply-enquiry-id">
+            <div class="mb-3">
+              <small class="text-muted d-block">Student Name</small>
+              <strong class="text-white" id="reply-student-name">-</strong>
+            </div>
+            <div class="mb-3">
+              <small class="text-muted d-block">Subject</small>
+              <span class="text-white font-weight-bold" id="reply-subject">-</span>
+            </div>
+            <div class="p-3 rounded mb-4" style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color);">
+              <small class="text-muted d-block mb-1">Student Message:</small>
+              <p class="text-white-50 mb-0 text-wrap" id="reply-message-text">-</p>
+            </div>
+            <div class="mb-3">
+              <label for="reply-text" class="form-label">Response Text *</label>
+              <textarea class="form-control" id="reply-text" rows="4" placeholder="Write response to resolve the query..." required></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-premium-outline py-2 px-4" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-premium py-2 px-4">Submit Reply</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <!-- JS Scripts -->
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
